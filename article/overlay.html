@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,19 +9,22 @@
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/main.css" />
   <link rel="stylesheet" href="../assets/css/article.css" />
-  <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+  <noscript>
+    <link rel="stylesheet" href="../assets/css/noscript.css" />
+  </noscript>
 </head>
+
 <body>
 
   <!-- HEADER -->
   <header class="site-header">
     <a href="../index.html" class="header-logo">
-      <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M16 3C12.8 3 10.4 5.1 9.7 7.6C9.1 9.8 7.6 10.8 6.2 10.8C4.8 10.8 3 12.1 3 14.2C3 16.4 4.6 18.8 7 20C9.4 21.2 10.8 24.6 11.8 27C12.3 28.2 13.5 28.5 14.2 27.5C14.9 26.4 15.6 24.2 16 22.8C16.4 24.2 17.1 26.4 17.8 27.5C18.5 28.5 19.7 28.2 20.2 27C21.2 24.6 22.6 21.2 25 20C27.4 18.8 29 16.4 29 14.2C29 12.1 27.2 10.8 25.8 10.8C24.4 10.8 22.9 9.8 22.3 7.6C21.6 5.1 19.2 3 16 3Z" fill="var(--color-accent)"/>
-      </svg>
+      <img src="../images/favicon.svg" class="logo-icon" alt="logo" />
       <span class="logo-text">柏誠的牙科足跡履歷</span>
     </a>
     <button id="menu-toggle" class="menu-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu">
@@ -40,11 +44,18 @@
       </ul>
       <hr class="menu-divider" />
       <div class="menu-social">
-        <a href="https://www.facebook.com/daintydental" class="menu-social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2z"/></svg>
+        <a href="https://www.facebook.com/daintydental" class="menu-social-link" aria-label="Facebook" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2z" />
+          </svg>
         </a>
-        <a href="https://dainty-dental.com/" class="menu-social-link" aria-label="服務診所" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 5 8 4 8C3 8 2 9 2 10.5C2 12 3 14 5 15C7 16 8 19 9 21C9.5 22 10.5 22 11 21C11.5 20 12 18 12 18C12 18 12.5 20 13 21C13.5 22 14.5 22 15 21C16 19 17 16 19 15C21 14 22 12 22 10.5C22 9 21 8 20 8C19 8 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z"/></svg>
+        <a href="https://dainty-dental.com/" class="menu-social-link" aria-label="服務診所" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 5 8 4 8C3 8 2 9 2 10.5C2 12 3 14 5 15C7 16 8 19 9 21C9.5 22 10.5 22 11 21C11.5 20 12 18 12 18C12 18 12.5 20 13 21C13.5 22 14.5 22 15 21C16 19 17 16 19 15C21 14 22 12 22 10.5C22 9 21 8 20 8C19 8 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z" />
+          </svg>
         </a>
       </div>
     </div>
@@ -53,7 +64,10 @@
   <!-- ARTICLE HERO -->
   <section class="article-hero">
     <a href="../index.html" class="back-button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
       返回案例總覽
     </a>
     <span class="article-eyebrow">復形補綴</span>
@@ -67,130 +81,192 @@
   <!-- ARTICLE BODY -->
   <main class="article-body">
 
-    <!-- Cover Image Section (Double Bezel Layout) -->
+    <!-- 核心概念 -->
     <div class="article-section">
+      <h2>什麼是嵌體（3D齒雕）？</h2>
+      <p><span class="keyword">嵌體</span>俗稱3D齒雕，是保存後牙齒質<strong>最高極致</strong>的修復後牙方式。</p>
+      <p>跟傳統牙冠相比，它比較像半罩式安全帽，但保護牙齒避免斷裂的效果卻與傳統牙冠一樣（甚至更勝一籌）。</p>
+      <p>要修磨、製作此類<strong>特高精密度的假牙</strong>需要<strong>額外大量時間的進修與足夠臨床經驗</strong>的醫師才能做得完善。</p>
+    </div>
+
+    <!-- 品質標準 -->
+    <div class="article-section">
+      <blockquote>
+        <p><strong>一個完美的3D齒雕應該要看起來與患者的牙齒嚴絲合縫，密合到幾乎看不出任何接隙存在的。</strong></p>
+      </blockquote>
+      <p>只有這樣嚴絲合縫的品質才能讓患者<strong>使用長長久久、不粗糙刮舌、並且大幅避免未來齒質再次崩壞的機率。</strong></p>
+    </div>
+
+    <hr />
+
+    <!-- 圖1：整體說明圖 -->
+    <div class="article-section">
+      <h3>案例圖解一覽</h3>
+      <p>以下圖片為實際臨床案例，逐步展示嵌體修復的各個階段與最終成果。</p>
       <figure class="article-figure">
         <div class="figure-image-wrap">
-          <img src="../images/overlay.png" alt="嵌體解說示意圖" loading="lazy" />
+          <img src="../article-img/overlay/1.jpg" alt="嵌體3D齒雕案例圖解" loading="lazy" />
         </div>
-        <figcaption class="figure-caption">▲ 請替換為您的圖片 — 嵌體解說示意圖</figcaption>
       </figure>
     </div>
 
-    <!-- Section: H2 大標題範例 -->
+    <!-- 適應症 -->
     <div class="article-section">
-      <h2>大標題範例（H2）：什麼是嵌體解說？</h2>
-      <p>這是一段正文示範。您可以在此撰寫關於<strong>嵌體解說</strong>的詳細說明文字。正文使用 <code>&lt;p&gt;</code> 標籤，<strong>粗體字</strong>使用 <code>&lt;strong&gt;</code> 標籤，<em>斜體字</em>使用 <code>&lt;em&gt;</code> 標籤。</p>
-      <p>如需在文中插入<span class="keyword">關鍵字標記</span>，可使用 <code>&lt;span class="keyword"&gt;</code> 樣式。若要使用<span class="text-accent">強調色文字</span>，請套用 <code>&lt;span class="text-accent"&gt;</code>。需要<span class="text-underline">底線裝飾</span>時，使用 <code>&lt;span class="text-underline"&gt;</code>。</p>
-    </div>
-
-    <!-- Section: H3 中標題範例 -->
-    <div class="article-section">
-      <h3>中標題範例（H3）：常見的適應症</h3>
-      <p>這段文字展示中標題的用法。中標題適合用於一個大章節底下的子章節。左側會帶有一條強調色豎線。以下是<strong>無序列表</strong>的範例：</p>
+      <h3>嵌體的適應症</h3>
+      <p>以下情況特別適合以嵌體取代傳統填補或牙冠：</p>
       <ul>
-        <li>第一個項目說明：列表項目會自動帶有圓點標記</li>
-        <li>第二個項目說明：可以描述臨床適應症或治療步驟</li>
-        <li>第三個項目說明：列表有助於條列式的清楚呈現</li>
+        <li>後牙大範圍齲壞，傳統樹脂充填強度不足</li>
+        <li>舊填補物反覆脫落或崩裂，牙齒缺損超過牙面的三分之一</li>
+        <li>根管治療後，牙壁尚有足夠厚度，不需全罩式牙冠</li>
+        <li>希望在<span class="text-accent">最大程度保留自然齒質</span>的前提下完成重建</li>
       </ul>
     </div>
 
-    <!-- Section: H4 小標題範例 -->
+    <!-- 圖2 -->
     <div class="article-section">
-      <h4>小標題範例（H4）：治療步驟細節</h4>
-      <p>小標題適合用於更細分的段落。以下是<strong>有序列表</strong>的範例：</p>
-      <ol>
-        <li>第一步驟：術前評估與治療計畫擬定</li>
-        <li>第二步驟：進行主要治療操作</li>
-        <li>第三步驟：術後追蹤與衛教指導</li>
-      </ol>
-    </div>
-
-    <hr />
-
-    <!-- Section: Blockquote -->
-    <div class="article-section">
-      <h3>引用區塊範例（Blockquote）</h3>
-      <blockquote>
-        <p>這是一段引用文字的範例。可用於強調重要的臨床觀念、研究引述、或是給患者的重點提醒。引用區塊會有左側強調線與淡色背景。</p>
-      </blockquote>
-    </div>
-
-    <!-- Section: Image with caption (styled inside like Figure 2) -->
-    <div class="article-section">
-      <h3>設計感圖片範例（含解說文字 overlay，類似附圖 2 樣式）</h3>
-      <p>以下是帶有解說文字 overlay 的圖片範例。圖片為圓角矩形設計，下方有一個半透明的黑色解說條。<strong>註：如果不需要此解說文字，只需在 HTML 中將整個 <code>&lt;div class="image-caption-overlay"&gt;...&lt;/div&gt;</code> 刪除即可，圖片會自動回復為一般無解說文字的樣貌。</strong></p>
       <figure class="article-figure">
         <div class="figure-image-wrap">
-          <img src="../images/overlay.png" alt="範例圖片" loading="lazy" />
-          <div class="image-caption-overlay">解說文字：這是 嵌體解說 範例圖片解說區</div>
+          <img src="../article-img/overlay/2.jpg" alt="嵌體治療前後對比" loading="lazy" />
         </div>
       </figure>
     </div>
 
-    <!-- Section: Plain Image (Example of removing caption) -->
+    <!-- 嵌體 vs 牙冠比較 -->
     <div class="article-section">
-      <h3>設計感圖片範例（已刪除解說文字，回復一般圖片樣式）</h3>
-      <p>以下圖片不含解說文字。這是刪除 <code>&lt;div class="image-caption-overlay"&gt;</code> 後的純圖片呈現效果。</p>
-      <figure class="article-figure">
-        <div class="figure-image-wrap">
-          <img src="../images/overlay.png" alt="範例圖片" loading="lazy" />
-        </div>
-      </figure>
-    </div>
-
-    <hr />
-
-    <!-- Section: Info boxes -->
-    <div class="article-section">
-      <h3>提示框範例</h3>
-      <div class="info-box tip">
-        <strong>💡 小提示：</strong>這是一個綠色的「提示」框，適合放置對患者有益的小知識或衛教建議。
-      </div>
-      <div class="info-box warning">
-        <strong>⚠️ 注意事項：</strong>這是一個橘色的「警告」框，適合放置治療注意事項或術後照護提醒。
-      </div>
-      <div class="info-box note">
-        <strong>📋 備註：</strong>這是一個藍色的「備註」框，適合放置補充說明或學術引註。
-      </div>
-    </div>
-
-    <!-- Section: Table -->
-    <div class="article-section">
-      <h3>表格範例</h3>
-      <p>以下是表格的格式範例，適合用於比較不同治療方案。</p>
+      <h2>嵌體 vs. 傳統牙冠：有何不同？</h2>
+      <p>許多患者會疑惑：既然兩者都是「假牙」，為何要選擇嵌體？關鍵差異在於<span class="text-underline">對原生齒質的保留程度</span>。</p>
       <table>
         <thead>
           <tr>
             <th>比較項目</th>
-            <th>方案 A</th>
-            <th>方案 B</th>
+            <th>嵌體（3D齒雕）</th>
+            <th>傳統全罩牙冠</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>治療時間</td>
-            <td>約 30 分鐘</td>
-            <td>約 60 分鐘</td>
+            <td>齒質磨除量</td>
+            <td><strong>極少</strong>（僅磨除病灶）</td>
+            <td>普通（全周均勻0.8-1mm厚度）</td>
           </tr>
           <tr>
-            <td>耐用年限</td>
-            <td>5–8 年</td>
-            <td>10–15 年</td>
+            <td>保護強度</td>
+            <td>高（略勝全罩牙冠，因分散咬合扭力）</td>
+            <td>高</td>
           </tr>
           <tr>
-            <td>費用範圍</td>
-            <td>中等</td>
-            <td>較高</td>
+            <td>密合精度要求</td>
+            <td><strong>極高</strong></td>
+            <td>高</td>
+          </tr>
+          <tr>
+            <td>醫師技術門檻</td>
+            <td><strong>較高</strong></td>
+            <td>一般</td>
+          </tr>
+          <tr>
+            <td>適合對象</td>
+            <td>殘留牙壁較完整者</td>
+            <td>嚴重受損或殘根</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <!-- 圖3 -->
+    <div class="article-section">
+      <figure class="article-figure">
+        <div class="figure-image-wrap">
+          <img src="../article-img/overlay/3.jpg" alt="嵌體密合度展示" loading="lazy" />
+          <div class="image-caption-overlay">▲ 密合到幾乎看不出接隙——這才是嵌體品質的核心標準</div>
+        </div>
+      </figure>
+    </div>
+
+    <hr />
+
+    <!-- 治療步驟 -->
+    <div class="article-section">
+      <h2>治療流程概覽</h2>
+      <p>嵌體的製作需要高度的精密度，整個治療流程通常分為以下幾個主要步驟：</p>
+      <ol>
+        <li><strong>術前評估</strong></li>
+        <li><strong>備牙修形+精細印模</strong></li>
+        <li><strong>試戴+精密黏著</strong></li>
+      </ol>
+    </div>
+
+    <!-- 圖4 -->
+    <div class="article-section">
+      <figure class="article-figure">
+        <div class="figure-image-wrap">
+          <img src="../article-img/overlay/4.jpg" alt="嵌體製作與試戴過程" loading="lazy" />
+          <div class="image-caption-overlay">▲ 試戴確認密合：每一個細節都關乎最終的使用品質</div>
+        </div>
+      </figure>
+    </div>
+
+    <!-- 圖5 -->
+    <div class="article-section">
+      <figure class="article-figure">
+        <div class="figure-image-wrap">
+          <img src="../article-img/overlay/5.jpg" alt="嵌體黏固完成" loading="lazy" />
+        </div>
+      </figure>
+      <figure class="article-figure">
+        <div class="figure-image-wrap">
+          <img src="../article-img/overlay/6.jpg" alt="嵌體完成後的口腔狀態" loading="lazy" />
+          <div class="image-caption-overlay">▲ 完成後外觀自然，幾乎與原生牙齒融為一體</div>
+        </div>
+      </figure>
+    </div>
+
+    <hr />
+
+    <!-- 醫師技術的重要性 -->
+    <div class="article-section">
+      <h2>為什麼醫師的技術如此關鍵？</h2>
+      <p>嵌體並非每位牙醫都能做得精良。它的成敗高度依賴醫師在以下幾個環節的<span class="keyword">精準操控</span>：</p>
+      <ul>
+        <li><strong>備牙洞型的設計：</strong>洞型的角度、深度、邊緣是否清晰，直接影響嵌體的就位與密合</li>
+        <li><strong>印模精度：</strong>任何微小的變形都會導致嵌體無法嚴密貼合</li>
+        <li><strong>黏固技術：</strong>要達到"完美黏著"的品質操作步驟繁瑣且須有高階的案例經驗</li>
+        <li><strong>咬合調整：</strong>黏固後的細緻調整決定患者日常使用的舒適感</li>
+      </ul>
+    </div>
+
+    <!-- 圖6 -->
+    <div class="article-section">
+      <figure class="article-figure">
+        <div class="figure-image-wrap">
+          <img src="../article-img/overlay/7.jpg" alt="嵌體最終成果展示" loading="lazy" />
+          <div class="image-caption-overlay">▲ 嚴絲合縫的最終成果——這才是醫師與患者共同追求的目標</div>
+        </div>
+      </figure>
+    </div>
+
+    <!-- 圖7：最終成果 -->
+    <div class="article-section">
+      <h3>最終成果</h3>
+      <p>一個品質優良的嵌體，應該做到<span class="text-accent">患者幾乎感受不到它的存在</span>——不粗糙、不刮舌、咬合自然，且能使用長達十年以上。</p>
+
+    </div>
+
+    <hr />
+
+    <!-- 總結 -->
+    <div class="article-section">
+      <h2>結語</h2>
+      <p>嵌體（3D齒雕）代表了後牙修復的<span class="keyword">精工藝術</span>。它不只是填補缺損，更是一種對<strong>長期牙齒健康的投資</strong>。</p>
+      <p>選擇嵌體，就是選擇在必要的治療之外，<span class="keyword">盡可能多保留一分屬於自己的齒質</span>，讓牙齒繼續為您服務更長的時間。</p>
+    </div>
+
     <!-- Prev/Next Navigation -->
     <nav class="article-nav">
-      <a href="crown.html" class="article-nav-link prev"><span class="article-nav-label">← 上一篇</span><span class="article-nav-title">牙冠解說</span></a>
-      <a href="EF.html" class="article-nav-link next"><span class="article-nav-label">下一篇 →</span><span class="article-nav-title">兒童早期肌功能矯正</span></a>
+      <a href="crown.html" class="article-nav-link prev"><span class="article-nav-label">← 上一篇</span><span
+          class="article-nav-title">牙冠解說</span></a>
+      <a href="EF.html" class="article-nav-link next"><span class="article-nav-label">下一篇 →</span><span
+          class="article-nav-title">兒童早期肌功能矯正</span></a>
     </nav>
 
   </main>
@@ -201,11 +277,18 @@
       <div class="footer-social">
         <p class="footer-social-label">Follow</p>
         <div class="footer-social-links">
-          <a href="https://www.facebook.com/daintydental" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2z"/></svg>
+          <a href="https://www.facebook.com/daintydental" class="footer-social-link" aria-label="Facebook"
+            target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2z" />
+            </svg>
           </a>
-          <a href="https://dainty-dental.com/" class="footer-social-link" aria-label="服務診所" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 5 8 4 8C3 8 2 9 2 10.5C2 12 3 14 5 15C7 16 8 19 9 21C9.5 22 10.5 22 11 21C11.5 20 12 18 12 18C12 18 12.5 20 13 21C13.5 22 14.5 22 15 21C16 19 17 16 19 15C21 14 22 12 22 10.5C22 9 21 8 20 8C19 8 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z"/></svg>
+          <a href="https://dainty-dental.com/" class="footer-social-link" aria-label="服務診所" target="_blank"
+            rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 5 8 4 8C3 8 2 9 2 10.5C2 12 3 14 5 15C7 16 8 19 9 21C9.5 22 10.5 22 11 21C11.5 20 12 18 12 18C12 18 12.5 20 13 21C13.5 22 14.5 22 15 21C16 19 17 16 19 15C21 14 22 12 22 10.5C22 9 21 8 20 8C19 8 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z" />
+            </svg>
           </a>
         </div>
       </div>
@@ -215,4 +298,5 @@
 
   <script src="../assets/js/article.js" defer></script>
 </body>
+
 </html>

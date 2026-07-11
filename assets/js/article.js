@@ -149,15 +149,44 @@
         section.style.transitionDelay = (index * 60) + 'ms';
         sectionObserver.observe(section);
       });
-    } else {
-      sections.forEach(function (section) {
-        section.classList.add('is-visible');
-      });
     }
   } else {
     sections.forEach(function (section) {
       section.classList.add('is-visible');
     });
   }
+
+  /* ── 4. Figure-Row: Aspect-Ratio Balancing ── */
+  /* Sets flex-grow on each figure to its image's natural aspect ratio,
+     so side-by-side images share the same visible height while widths
+     distribute proportionally. */
+  var figureRows = document.querySelectorAll('.figure-row');
+
+  figureRows.forEach(function (row) {
+    var imgs = row.querySelectorAll('img');
+    var figures = row.querySelectorAll('.article-figure');
+    var loaded = 0;
+
+    function applyRatios() {
+      imgs.forEach(function (img, i) {
+        if (img.naturalWidth && img.naturalHeight && figures[i]) {
+          var ratio = img.naturalWidth / img.naturalHeight;
+          figures[i].style.flex = ratio.toFixed(4) + ' 1 0%';
+        }
+      });
+    }
+
+    imgs.forEach(function (img) {
+      if (img.complete && img.naturalWidth > 0) {
+        loaded++;
+        if (loaded === imgs.length) applyRatios();
+      } else {
+        img.addEventListener('load', function () {
+          loaded++;
+          if (loaded === imgs.length) applyRatios();
+        });
+      }
+    });
+  });
 
 })();
