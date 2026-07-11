@@ -1,228 +1,211 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>牙科柱心解說</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
-		<link rel="stylesheet" href="../assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-		<link rel="stylesheet" href="../assets/css/swiper.css" />
-		<style>
-		.center-responsive-img {
-			display: block;
-			margin: 0 auto;
-			max-width: 100%;
-			height: auto;
-		}
-		.img-row {
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			gap: 2rem;
-			margin-top: 1.5rem;
-			margin-bottom: 1.5rem;
-		}
-		.img-row img {
-			max-width: 48%;
-			height: auto;
-			display: block;
-		}
-		@media (max-width: 800px) {
-			.img-row {
-				flex-direction: column;
-				gap: 1rem;
-			}
-			.img-row img {
-				max-width: 100%;
-			}
-		}
-		</style>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!DOCTYPE html>
+<html lang="zh-Hant">
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="柱心解說 — 柏誠醫師的牙科案例解說" />
+  <title>柱心解說 — 柏誠的牙科足跡履歷</title>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Mono:wght@400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="../assets/css/article.css" />
+  <noscript>
+    <link rel="stylesheet" href="../assets/css/noscript.css" />
+  </noscript>
+</head>
 
-							<!-- Logo -->
-								<a href="../index.html" class="logo">
-									<span class="symbol"><img src="../images/favicon.svg" alt="" /></span><span class="title">柏誠的牙科足跡履歷</span>
-								</a>
+<body>
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="../index.html" class="header-logo">
+      <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M16 3C12.8 3 10.4 5.1 9.7 7.6C9.1 9.8 7.6 10.8 6.2 10.8C4.8 10.8 3 12.1 3 14.2C3 16.4 4.6 18.8 7 20C9.4 21.2 10.8 24.6 11.8 27C12.3 28.2 13.5 28.5 14.2 27.5C14.9 26.4 15.6 24.2 16 22.8C16.4 24.2 17.1 26.4 17.8 27.5C18.5 28.5 19.7 28.2 20.2 27C21.2 24.6 22.6 21.2 25 20C27.4 18.8 29 16.4 29 14.2C29 12.1 27.2 10.8 25.8 10.8C24.4 10.8 22.9 9.8 22.3 7.6C21.6 5.1 19.2 3 16 3Z"
+          fill="var(--color-accent)" />
+      </svg>
+      <span class="logo-text">柏誠的牙科足跡履歷</span>
+    </a>
+    <button id="menu-toggle" class="menu-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
 
-						</div>
-					</header>
+  <!-- OVERLAY MENU -->
+  <nav id="site-menu" class="site-menu" role="dialog" aria-hidden="true" aria-label="網站選單">
+    <button id="menu-close" class="menu-close" aria-label="關閉選單">&times;</button>
+    <div class="menu-nav">
+      <ul class="menu-nav-list">
+        <li><a href="../index.html" class="menu-nav-link">首頁 ． 案例解說</a></li>
+        <li><a href="/in-mind/" class="menu-nav-link">副頁 ． 執業隨筆</a></li>
+      </ul>
+      <hr class="menu-divider" />
+      <div class="menu-social">
+        <a href="https://www.facebook.com/daintydental" class="menu-social-link" aria-label="Facebook" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2z" />
+          </svg>
+        </a>
+        <a href="https://dainty-dental.com/" class="menu-social-link" aria-label="服務診所" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 5 8 4 8C3 8 2 9 2 10.5C2 12 3 14 5 15C7 16 8 19 9 21C9.5 22 10.5 22 11 21C11.5 20 12 18 12 18C12 18 12.5 20 13 21C13.5 22 14.5 22 15 21C16 19 17 16 19 15C21 14 22 12 22 10.5C22 9 21 8 20 8C19 8 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
 
-				<!-- Menu -->
-				<nav id="menu">
-					<h2>Menu</h2>
-					<ul>
-						<li><a href="../index.html">首頁 ． 案例解說</a></li>
-						<li><a href="../in-mind/">副頁 ． 執業隨筆</a></li>
-					</ul>
-				</nav>
+  <!-- ARTICLE HERO -->
+  <section class="article-hero">
+    <a href="../index.html" class="back-button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+      返回案例總覽
+    </a>
+    <span class="article-eyebrow">復形補綴</span>
+    <h1 class="article-title">柱心解說</h1>
+    <div class="article-intro">
+      <p>為何根管治療後的牙齒需要"柱心"?</p>
+    </div>
+  </section>
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
+  <!-- ARTICLE BODY -->
+  <main class="article-body">
 
-							<h1>牙科柱心解說</h1>
-							<p>根管治療後的牙齒建議要在核心放置一根<code>牙科柱心</code>，它就像大樓的鋼筋。
-								像牙齒的脊梁。</p>
-							<p><b>為什麼一棟大樓的能抵抗側方應力？</b>是依賴於其核心的<u>鋼筋</u>，抽過神經的牙齒也同樣需要柱心來加固。</p>
+    <!-- Section: H2 大標題範例 -->
+    <div class="article-section">
+      <h2>牙齒的脊樑、牙齒的鋼筋</h2>
+      <figure class="article-figure">
+        <div class="figure-image-wrap">
+          <img src="../article-img/post/1.png" alt="範例圖片" loading="lazy" />
+        </div>
+      </figure>
+      <p><strong>根管治療後的牙齒易脆折，像曬乾的樹枝。</strong>因此我們要在核心處放置<span class="keyword">牙科柱心</span>，它就像大樓的鋼筋一般，是<strong>牙齒的脊梁</strong>。
+        為什麼一棟大樓的能抵抗<span class="text-accent">「側方應力」</span>？是依賴於其核心的鋼筋。<span class="keyword">根管治療後、結構不穩的牙齒</span>也同樣需要柱心來加固。</p>
+    </div>
 
-							<!-- 單獨置中且自適應的第一張圖片 -->
-							<img src="./image-in-article/post/1.png" alt="" class="center-responsive-img" />
+    <hr />
 
-							<hr>
+    <!-- Section: H3 中標題範例 -->
+    <div class="article-section">
+      <h3>材質種類</h3>
+      <p>牙科柱心<strong>現代</strong>最常見有兩種：</p>
+      <ul>
+        <li><span class="text-accent">纖維柱心</span></li>
+        <li><span class="text-accent">石英柱心</span></li>
+        <li>傳統鈷鉻金屬柱心(現代已少用)</li>
+      </ul>
+    </div>
 
-							<!-- 2.png 與 3.png 並排且置中 -->
-							<div class="img-row">
-								<img src="./image-in-article/post/2.png" alt="" />
-								<img src="./image-in-article/post/3.png" alt="" />
-							</div>
+    <hr />
 
-							<hr>
+    <!-- Section: H4 小標題範例 -->
+    <div class="article-section">
+      <h3>材質強度與價格</h3>
+      <p>纖維柱心的基本設計都是：樹脂基質（resin matrix）+ 高強度玻璃纖維骨架，讓應力主要由纖維複合材料（纖維／樹脂）承擔 。石英纖維柱心其實可以理解成「用石英纖維取代一般玻璃纖維」的升級版纖維柱心。
+         石英纖維因原料純化與製程要求較高，<span class="keyword">硬度、彈性係數、與琺瑯質硬度相似度、光穿透性也較佳</span><span class="text-accent">，成本價格通常較一般玻璃纖維柱心貴1000-2000台幣(每支)，且操作技術敏感度較高。</span></p>
+    </div>
 
-							<img src="./image-in-article/post/4.png" alt="" class="center-responsive-img" style="max-width: 400px; margin-top: 10px;" />
+    <hr />
 
+    <!-- Section: Table -->
+    <div class="article-section">
+      <table>
+          <thead>
+              <tr>
+                  <th>屬性</th>
+                  <th>纖維柱心</th>
+                  <th>石英柱心</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>材料組成</td>
+                  <td>玻璃纖維 + 樹脂基質</td>
+                  <td>石英纖維，<span class="keyword">結晶度</span>與純度較高</td>
+              </tr>
+              <tr>
+                  <td>彈性係數</td>
+                  <td>相對較軟</td>
+                  <td>較堅固；接近牙齒琺瑯質</td>
+              </tr>
+              <tr>
+                  <td>透光/美觀</td>
+                  <td>無透明度，白色纖維</td>
+                  <td>透明度高但成本較高</td>
+              </tr>
+              <tr>
+                  <td>價格</td>
+                  <td>較便宜</td>
+                  <td>貴1000-2000左右</td>
+              </tr>
+          </tbody>
+      </table>
+    </div>
 
-						</div>
-					</div>
+    <hr />
 
-				<!-- Footer -->
-					<footer id="footer">
-						<div class="inner">
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<li><a href="https://www.facebook.com/daintydental" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="https://dainty-dental.com/" class="icon solid style2 fa-tooth"><span class="label">服務診所</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright">
-								<li>&copy; 柏誠醫師 All rights reserved</li>
-							</ul>
-						</div>
-					</footer>
-
-			</div>
-
-
-
-			<!-- Accordion.js -->
-			<script>
-				document.addEventListener('DOMContentLoaded', function() {
-				const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-				accordionHeaders.forEach(header => {
-					header.addEventListener('click', function() {
-						const content = this.nextElementSibling;
-						const isActive = this.classList.contains('active');
-
-						// 檢查點擊的標題是否已經是 "active" 狀態
-						if (isActive) {
-							// 如果是 "active" 狀態，表示使用者想要關閉它
-							this.classList.remove('active'); // 移除 header 的 "active" class
-							content.classList.remove('active'); // 移除 content 的 "active" class
-							content.style.maxHeight = null; // 關閉動畫效果
-						} else {
-							// 如果不是 "active" 狀態，表示使用者想要打開它
-
-							// 關閉所有其他的 accordion item
-							accordionHeaders.forEach(h => {
-								if (h !== this) { // 確保不要關閉目前點擊的 header
-									h.classList.remove('active'); // 移除其他 header 的 "active" class
-									h.nextElementSibling.classList.remove('active'); // 移除其他 content 的 "active" class
-									h.nextElementSibling.style.maxHeight = null; // 關閉其他 content 的動畫效果
-								}
-							});
-
-							// 開啟當前點擊的 accordion item
-							this.classList.add('active'); // 添加 header 的 "active" class
-							content.classList.add('active'); // 添加 content 的 "active" class
-							content.style.maxHeight = content.scrollHeight + "px"; // 開啟動畫效果
-						}
-					});
-				});
-			});
-			</script>
-		
-
-			<!-- 初始化 Swiper -->
-			<script>
-				document.addEventListener('DOMContentLoaded', function() {
-				var swiper = new Swiper('.swiper-main', {
-					// 基本設置
-					slidesPerView: 'auto',
-					centeredSlides: true,
-					spaceBetween: 30,
-					loop: true,
-					
-					// 自動播放
-					// autoplay: {
-					// delay: 3000,
-					// disableOnInteraction: false,
-					// },
-					
-					// 分頁器
-					pagination: {
-					el: '.swiper-pagination',
-					clickable: true,
-					},
-					
-					// 導航按鈕
-					navigation: {
-					nextEl: '.swiper-button-next',
-					prevEl: '.swiper-button-prev',
-					},
-					
-					// 淡入淡出效果
-					effect: 'coverflow',
-					coverflowEffect: {
-					rotate: 0,
-					stretch: 0,
-					depth: 100,
-					modifier: 1,
-					slideShadows: false,
-					},
-					
-					// 斷點設置（響應式）
-					breakpoints: {
-					320: {
-						slidesPerView: 1,
-						spaceBetween: 10
-					},
-					640: {
-						slidesPerView: 'auto',
-						spaceBetween: 20
-					},
-					1024: {
-						slidesPerView: 'auto',
-						spaceBetween: 30
-					}
-					}
-				});
-				});
-			</script>
-
-		<!-- Scripts -->
-			<script src="../assets/js/jquery.min.js"></script>
-			<script src="../assets/js/browser.min.js"></script>
-			<script src="../assets/js/breakpoints.min.js"></script>
-			<script src="../assets/js/util.js"></script>
-			<script src="../assets/js/main.js"></script>
-			<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Section: Image with caption (styled inside like Figure 2) -->
+    <div class="article-section">
+      <h3>古早時期：鈷鉻金屬牙釘造成牙根斷裂</h3>
+      <figure class="article-figure">
+        <div class="figure-image-wrap">
+          <img src="../article-img/post/metal-post.png" alt="金屬柱心" loading="lazy" />
+          <div class="image-caption-overlay">早期金屬牙釘過硬、彈性差，咬合時應力過於集中，易造成牙根扭斷</div>
+        </div>
+      </figure>
+    </div>
 
 
-	</body>
+
+
+    <!-- Prev/Next Navigation -->
+    <nav class="article-nav">
+
+      <a href="crown.html" class="article-nav-link next"><span class="article-nav-label">下一篇 →</span><span
+          class="article-nav-title">牙冠解說</span></a>
+    </nav>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-social">
+        <p class="footer-social-label">Follow</p>
+        <div class="footer-social-links">
+          <a href="https://www.facebook.com/daintydental" class="footer-social-link" aria-label="Facebook"
+            target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2z" />
+            </svg>
+          </a>
+          <a href="https://dainty-dental.com/" class="footer-social-link" aria-label="服務診所" target="_blank"
+            rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 2C9.5 2 7.5 3.5 7 5.5C6.5 7.5 5 8 4 8C3 8 2 9 2 10.5C2 12 3 14 5 15C7 16 8 19 9 21C9.5 22 10.5 22 11 21C11.5 20 12 18 12 18C12 18 12.5 20 13 21C13.5 22 14.5 22 15 21C16 19 17 16 19 15C21 14 22 12 22 10.5C22 9 21 8 20 8C19 8 17.5 7.5 17 5.5C16.5 3.5 14.5 2 12 2Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <p class="footer-copyright">&copy; 柏誠醫師 All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/article.js" defer></script>
+</body>
+
 </html>

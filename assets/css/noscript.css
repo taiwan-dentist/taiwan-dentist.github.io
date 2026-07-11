@@ -1,9 +1,74 @@
-body.is-preload .tiles article {
-  -moz-transform: none;
-  -webkit-transform: none;
-  -ms-transform: none;
-  transform: none;
+/* =============================================
+   noscript.css — Fallback for no-JS browsers
+   Shows all content without animation dependencies
+   ============================================= */
+
+/* Cards: bypass scroll-reveal animation */
+.case-card {
   opacity: 1;
+  transform: none;
+  transition: none;
 }
 
-/*# sourceMappingURL=noscript.css.map */
+/* Card reveal: always show excerpt */
+.card-reveal {
+  max-height: 120px;
+  opacity: 1;
+  padding: 0 var(--space-lg) var(--space-md);
+}
+
+.card-footer-always {
+  background: linear-gradient(
+    to top,
+    rgba(26, 26, 26, 0.85) 0%,
+    rgba(26, 26, 26, 0.65) 70%,
+    rgba(26, 26, 26, 0.3) 100%
+  );
+}
+
+/* Menu: render as inline nav instead of overlay */
+.site-menu {
+  position: static;
+  transform: none;
+  background: var(--color-surface-alt);
+  backdrop-filter: none;
+  padding: var(--space-md) var(--space-xl);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.site-menu .menu-nav-link {
+  font-size: 1rem;
+  color: var(--color-text-primary);
+}
+
+.site-menu .menu-nav-link::after {
+  background: var(--color-accent);
+}
+
+.site-menu .menu-nav-list {
+  flex-direction: row;
+  gap: var(--space-xl);
+}
+
+.menu-close {
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-divider {
+  display: none;
+}
+
+.menu-social {
+  display: none;
+}
+
+.site-menu .menu-social-link {
+  border-color: rgba(26, 26, 26, 0.2);
+  color: var(--color-text-primary);
+}

@@ -1,185 +1,213 @@
-/*
-	Phantom by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-*/
+/* =============================================
+   main.js — Site Interactivity
+   Vanilla JS, zero dependencies
+   ============================================= */
 
-(function($) {
+(function () {
+  'use strict';
 
-	var	$window = $(window),
-		$body = $('body');
+  /* ── 0. Reduced Motion Check ── */
+  var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var prefersReducedMotion = motionQuery.matches;
 
-	// Breakpoints.
-		breakpoints({
-			xlarge:   [ '1281px',  '1680px' ],
-			large:    [ '981px',   '1280px' ],
-			medium:   [ '737px',   '980px'  ],
-			small:    [ '481px',   '736px'  ],
-			xsmall:   [ '361px',   '480px'  ],
-			xxsmall:  [ null,      '360px'  ]
-		});
+  if (prefersReducedMotion) {
+    document.body.classList.add('no-motion');
+  }
 
-	// Play initial animations on page load.
-		$window.on('load', function() {
-			window.setTimeout(function() {
-				$body.removeClass('is-preload');
-			}, 100);
-		});
+  /* Listen for changes (user may toggle while page is open) */
+  motionQuery.addEventListener('change', function (e) {
+    if (e.matches) {
+      document.body.classList.add('no-motion');
+    } else {
+      document.body.classList.remove('no-motion');
+    }
+  });
 
-	// Touch?
-		if (browser.mobile)
-			$body.addClass('is-touch');
+  /* ── 1. Menu Toggle ── */
+  var menuToggle = document.getElementById('menu-toggle');
+  var siteMenu = document.getElementById('site-menu');
+  var menuClose = document.getElementById('menu-close');
+  var body = document.body;
 
-	// Forms.
-		var $form = $('form');
+  /**
+   * Returns all focusable elements inside the menu overlay
+   */
+  function getMenuFocusable() {
+    if (!siteMenu) return [];
+    return siteMenu.querySelectorAll(
+      'a[href], button, [tabindex]:not([tabindex="-1"])'
+    );
+  }
 
-		// Auto-resizing textareas.
-			$form.find('textarea').each(function() {
+  function openMenu() {
+    body.classList.add('menu-open');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    siteMenu.setAttribute('aria-hidden', 'false');
 
-				var $this = $(this),
-					$wrapper = $('<div class="textarea-wrapper"></div>'),
-					$submits = $this.find('input[type="submit"]');
+    /* Delay focus so the slide-in transition can start */
+    setTimeout(function () {
+      if (menuClose) menuClose.focus();
+    }, 120);
+  }
 
-				$this
-					.wrap($wrapper)
-					.attr('rows', 1)
-					.css('overflow', 'hidden')
-					.css('resize', 'none')
-					.on('keydown', function(event) {
+  function closeMenu() {
+    body.classList.remove('menu-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    siteMenu.setAttribute('aria-hidden', 'true');
+    menuToggle.focus();
+  }
 
-						if (event.keyCode == 13
-						&&	event.ctrlKey) {
+  if (menuToggle && siteMenu) {
+    /* Toggle button */
+    menuToggle.addEventListener('click', function () {
+      if (body.classList.contains('menu-open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
 
-							event.preventDefault();
-							event.stopPropagation();
+    /* Close button (×) */
+    if (menuClose) {
+      menuClose.addEventListener('click', closeMenu);
+    }
 
-							$(this).blur();
+    /* Close on Escape key */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && body.classList.contains('menu-open')) {
+        closeMenu();
+      }
+    });
 
-						}
+    /* Focus trap — keep Tab cycling within the menu */
+    siteMenu.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      if (!body.classList.contains('menu-open')) return;
 
-					})
-					.on('blur focus', function() {
-						$this.val($.trim($this.val()));
-					})
-					.on('input blur focus --init', function() {
+      var focusable = getMenuFocusable();
+      if (focusable.length === 0) return;
 
-						$wrapper
-							.css('height', $this.height());
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
 
-						$this
-							.css('height', 'auto')
-							.css('height', $this.prop('scrollHeight') + 'px');
+      if (e.shiftKey) {
+        /* Shift+Tab: if on first element, wrap to last */
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        /* Tab: if on last element, wrap to first */
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
 
-					})
-					.on('keyup', function(event) {
+    /* Close when clicking the overlay backdrop (outside nav content) */
+    siteMenu.addEventListener('click', function (e) {
+      if (e.target === siteMenu) {
+        closeMenu();
+      }
+    });
+  }
 
-						if (event.keyCode == 9)
-							$this
-								.select();
+  /* ── 2. Header Scroll State ── */
+  var header = document.querySelector('.site-header');
+  var scrollThreshold = 60;
+  var ticking = false;
 
-					})
-					.triggerHandler('--init');
+  function updateHeaderState() {
+    if (window.scrollY > scrollThreshold) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    ticking = false;
+  }
 
-				// Fix.
-					if (browser.name == 'ie'
-					||	browser.mobile)
-						$this
-							.css('max-height', '10em')
-							.css('overflow-y', 'auto');
+  if (header) {
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeaderState);
+        ticking = true;
+      }
+    }, { passive: true });
 
-			});
+    /* Run once on load in case page is already scrolled */
+    updateHeaderState();
+  }
 
-	// Menu.
-		var $menu = $('#menu');
+  /* ── 3. Scroll-Reveal Cards ── */
+  var cards = document.querySelectorAll('.case-card');
 
-		$menu.wrapInner('<div class="inner"></div>');
+  if (cards.length > 0 && !prefersReducedMotion) {
+    if ('IntersectionObserver' in window) {
+      /**
+       * Detect current number of grid columns from computed style
+       * so stagger delay aligns with visual row position.
+       */
+      function getColumnCount() {
+        var gridInner = document.querySelector('.grid-inner');
+        if (!gridInner) return 3;
+        var style = window.getComputedStyle(gridInner);
+        var columns = style.getPropertyValue('grid-template-columns');
+        if (columns) {
+          return columns.split(' ').length;
+        }
+        return 3;
+      }
 
-		$menu._locked = false;
+      function applyStaggerDelays() {
+        var cols = getColumnCount();
+        cards.forEach(function (card, index) {
+          var columnPosition = index % cols;
+          card.style.transitionDelay = (columnPosition * 80) + 'ms';
+        });
+      }
 
-		$menu._lock = function() {
+      /* Set initial stagger and update on resize */
+      applyStaggerDelays();
 
-			if ($menu._locked)
-				return false;
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(applyStaggerDelays, 150);
+      });
 
-			$menu._locked = true;
+      /* Observe cards */
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.15,
+          rootMargin: '0px 0px -40px 0px'
+        }
+      );
 
-			window.setTimeout(function() {
-				$menu._locked = false;
-			}, 350);
+      cards.forEach(function (card) {
+        observer.observe(card);
+      });
+    } else {
+      /* Fallback for browsers without IntersectionObserver */
+      cards.forEach(function (card) {
+        card.classList.add('is-visible');
+        card.style.transitionDelay = '0ms';
+      });
+    }
+  } else {
+    /* Reduced motion or no cards: show everything immediately */
+    cards.forEach(function (card) {
+      card.classList.add('is-visible');
+      card.style.transitionDelay = '0ms';
+    });
+  }
 
-			return true;
-
-		};
-
-		$menu._show = function() {
-
-			if ($menu._lock())
-				$body.addClass('is-menu-visible');
-
-		};
-
-		$menu._hide = function() {
-
-			if ($menu._lock())
-				$body.removeClass('is-menu-visible');
-
-		};
-
-		$menu._toggle = function() {
-
-			if ($menu._lock())
-				$body.toggleClass('is-menu-visible');
-
-		};
-
-		$menu
-			.appendTo($body)
-			.on('click', function(event) {
-				event.stopPropagation();
-			})
-			.on('click', 'a', function(event) {
-
-				var href = $(this).attr('href');
-
-				event.preventDefault();
-				event.stopPropagation();
-
-				// Hide.
-					$menu._hide();
-
-				// Redirect.
-					if (href == '#menu')
-						return;
-
-					window.setTimeout(function() {
-						window.location.href = href;
-					}, 350);
-
-			})
-			.append('<a class="close" href="#menu">Close</a>');
-
-		$body
-			.on('click', 'a[href="#menu"]', function(event) {
-
-				event.stopPropagation();
-				event.preventDefault();
-
-				// Toggle.
-					$menu._toggle();
-
-			})
-			.on('click', function(event) {
-
-				// Hide.
-					$menu._hide();
-
-			})
-			.on('keydown', function(event) {
-
-				// Hide on escape.
-					if (event.keyCode == 27)
-						$menu._hide();
-
-			});
-
-})(jQuery);
+})();
