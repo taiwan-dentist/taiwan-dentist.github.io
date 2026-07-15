@@ -115,7 +115,7 @@
 .article-body h2 {
   font-family: var(--font-display);
   font-size: clamp(1.725rem, 3.45vw, 2.125rem);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-text-primary);
   line-height: 1.25;
   margin-top: var(--space-sm);
@@ -139,7 +139,7 @@
 .article-body h3 {
   font-family: var(--font-display);
   font-size: clamp(1.32rem, 2.875vw, 1.55rem);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-text-primary);
   line-height: 1.3;
   margin-top: var(--space-xl);
@@ -165,7 +165,7 @@
   font-size: 1.15rem;
   color: var(--color-text-primary);
   line-height: 1.9;
-  font-weight: 300;
+  font-weight: 400;
   margin-bottom: var(--space-lg);
 }
 
@@ -187,15 +187,15 @@
   padding: 2px 8px;
   background: var(--color-accent-light);
   border-radius: 4px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-accent);
-  font-size: 0.95em;
+  font-size: 1.02em;
 }
 
 /* Accent-colored text */
 .text-accent {
   color: var(--color-accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Underline decoration */
@@ -562,11 +562,12 @@
 
 /* ══════════════════════════════════════
    TABLE — Article data tables
+   Horizontally scrollable on mobile
    ══════════════════════════════════════ */
-.article-body table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+
+/* Scroll wrapper — auto-injected by JS around every <table> */
+.table-scroll-wrapper {
+  position: relative;
   margin: var(--space-xl) 0;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -574,25 +575,68 @@
   box-shadow: 0 2px 12px rgba(61, 107, 132, 0.05);
 }
 
+.table-scroll-wrapper .table-scroll-inner {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+/* Subtle right-edge gradient hint — visible only when the table can scroll */
+.table-scroll-wrapper .table-scroll-hint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(200, 210, 220, 0.35) 100%
+  );
+  opacity: 1;
+  transition: opacity 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 2;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.table-scroll-wrapper .table-scroll-hint.is-hidden {
+  opacity: 0;
+}
+
+/* The table itself — now lives inside the scroll wrapper */
+.article-body table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
 .article-body th {
   font-family: var(--font-body);
   font-size: 0.98rem;
   font-weight: 500;
   text-align: left;
-  padding: 12px 16px;
+  padding: 14px 20px;
   background: var(--color-surface-alt);
   color: var(--color-text-primary);
   border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
 }
 
 .article-body td {
   font-family: var(--font-body);
   font-size: 1.04rem;
   font-weight: 300;
-  padding: 12px 16px;
+  padding: 14px 20px;
   background: var(--color-surface);
   color: var(--color-text-primary);
   border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
 }
 
 .article-body tr:last-child td {
@@ -612,9 +656,9 @@
     padding: var(--space-lg) var(--space-md) var(--space-2xl);
   }
 
-  .article-title {
+  /* .article-title {
     font-size: 1.75rem;
-  }
+  } */
 
   .article-intro {
     padding: var(--space-md);

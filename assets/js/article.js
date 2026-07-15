@@ -189,4 +189,50 @@
     });
   });
 
+  /* ── 5. Auto-Wrap Tables in Scroll Containers ── */
+  /* Wraps every <table> inside .article-body with a scrollable
+     container + gradient hint so tables don't compress on mobile. */
+  var articleBody = document.querySelector('.article-body');
+  if (articleBody) {
+    var tables = articleBody.querySelectorAll('table');
+
+    tables.forEach(function (table) {
+      // Build wrapper structure
+      var wrapper = document.createElement('div');
+      wrapper.className = 'table-scroll-wrapper';
+
+      var inner = document.createElement('div');
+      inner.className = 'table-scroll-inner';
+
+      var hint = document.createElement('div');
+      hint.className = 'table-scroll-hint';
+
+      // Insert wrapper into DOM where table was
+      table.parentNode.insertBefore(wrapper, table);
+      inner.appendChild(table);
+      wrapper.appendChild(inner);
+      wrapper.appendChild(hint);
+
+      // Update hint visibility based on scroll position
+      function updateHint() {
+        var maxScroll = inner.scrollWidth - inner.clientWidth;
+        if (maxScroll <= 2) {
+          // No scrollable overflow — hide hint entirely
+          hint.classList.add('is-hidden');
+        } else if (inner.scrollLeft >= maxScroll - 4) {
+          // Scrolled to the end — hide hint
+          hint.classList.add('is-hidden');
+        } else {
+          hint.classList.remove('is-hidden');
+        }
+      }
+
+      inner.addEventListener('scroll', updateHint, { passive: true });
+      window.addEventListener('resize', updateHint, { passive: true });
+
+      // Initial check (after a tick so layout settles)
+      setTimeout(updateHint, 100);
+    });
+  }
+
 })();
