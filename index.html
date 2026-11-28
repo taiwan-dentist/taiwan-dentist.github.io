@@ -36,12 +36,12 @@
   <!-- ════════════════════════════════════
        FULL-SCREEN OVERLAY MENU
        ════════════════════════════════════ -->
-  <nav id="site-menu" class="site-menu" role="dialog" aria-hidden="true" aria-label="網站選單">
+  <nav id="site-menu" class="site-menu" aria-label="網站選單">
     <button id="menu-close" class="menu-close" aria-label="關閉選單">&times;</button>
     <div class="menu-nav">
       <ul class="menu-nav-list">
         <li><a href="index.html" class="menu-nav-link">首頁 ． 案例解說</a></li>
-        <li><a href="https://taiwan-dentist.github.io/in-mind" class="menu-nav-link">副頁 ． 執業隨筆</a></li>
+        <li><a href="https://taiwan-dentist.github.io/in-mind/" class="menu-nav-link">副頁 ． 執業隨筆</a></li>
       </ul>
       <hr class="menu-divider" />
       <div class="menu-social">
@@ -69,7 +69,7 @@
   </section>
 
   <!-- ════════════════════════════════════
-       CASES GRID — 15 Case Cards
+       CASES GRID — 9 Case Cards
        ════════════════════════════════════ -->
   <section class="cases-grid" id="cases">
     <div class="grid-inner">
@@ -138,7 +138,7 @@
       <article class="case-card" data-category="orthodontics">
         <a href="article/EF.html" class="card-link">
           <div class="card-image-wrap">
-            <img src="images/EF.png" alt="兒童早期肌功能矯正示意圖" loading="lazy" />
+            <img src="images/EF.webp" alt="兒童早期肌功能矯正示意圖" width="1536" height="1536" loading="lazy" />
             <div class="card-watermark" aria-hidden="true"></div>
             <div class="card-overlay">
               <div class="card-footer-always">
@@ -214,164 +214,34 @@
         </a>
       </article>
 
-      <!-- Card 08 ── 傾倒與下墜？ -->
-      <article class="case-card" data-category="general">
-        <a href="article/tipping.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/tipping.png" alt="缺牙後傾倒與下墜示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">08</span>
-                <h2 class="card-title">傾倒與下墜？</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">缺牙了不管它，到底會發生什麼事？為啥醫師都說我不能不理它？</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
+      <!-- Card 08 ── 植牙案例 -->
+      <article class="case-card case-card--draft" data-category="prosthetics">
+        <div class="card-image-wrap">
+          <img src="images/implant-case.webp" alt="單顆植牙、牙冠與齒槽骨的剖面示意圖" width="768" height="768" loading="lazy" />
+          <div class="card-watermark" aria-hidden="true"></div>
+          <div class="card-overlay">
+            <div class="card-footer-always">
+              <span class="card-index">08</span>
+              <h2 class="card-title">植牙案例</h2>
+              <p class="card-draft-status">案例準備中</p>
             </div>
           </div>
-        </a>
+        </div>
       </article>
 
-      <!-- Card 09 ── 牙周病 -->
-      <article class="case-card" data-category="periodontics">
-        <a href="article/periodontitis.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/periodontitis.png" alt="牙周病解說示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">09</span>
-                <h2 class="card-title">牙周病</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">牙齒長在骨頭裡，如大樹長在土裡。骨頭流失、牙齒動搖…土石流了！</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
+      <!-- Card 09 ── 矯正案例 -->
+      <article class="case-card case-card--draft" data-category="orthodontics">
+        <div class="card-image-wrap">
+          <img src="images/orthodontic-case.webp" alt="齒列模型上的金屬矯正器與弓線示意圖" width="768" height="768" loading="lazy" />
+          <div class="card-watermark" aria-hidden="true"></div>
+          <div class="card-overlay">
+            <div class="card-footer-always">
+              <span class="card-index">09</span>
+              <h2 class="card-title">矯正案例</h2>
+              <p class="card-draft-status">案例準備中</p>
             </div>
           </div>
-        </a>
-      </article>
-
-      <!-- Card 10 ── 牙橋與植牙 -->
-      <article class="case-card" data-category="prosthetics">
-        <a href="article/bridge_implant.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/bridge_implant.png" alt="牙橋與植牙解說示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">10</span>
-                <h2 class="card-title">牙橋與植牙</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">缺牙的兩大重建方式，各有利弊。</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
-            </div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Card 11 ── 噴砂美白與冷光美白 -->
-      <article class="case-card" data-category="aesthetic">
-        <a href="article/whitening.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/whitening.png" alt="噴砂美白與冷光美白示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">11</span>
-                <h2 class="card-title">噴砂美白與冷光美白</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">兩種不同原理的美白技術的適應症情況。</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
-            </div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Card 12 ── 健保根管治療 -->
-      <article class="case-card" data-category="endodontics">
-        <a href="article/rootcanal.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/rootcanal.png" alt="健保根管治療示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">12</span>
-                <h2 class="card-title">健保根管治療</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">深度蛀牙、牙齒斷裂、劇烈疼痛、長牙苞、牙齦化膿…神經管外露且感染了。</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
-            </div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Card 13 ── 牙冠增長術與外力萌出術 -->
-      <article class="case-card" data-category="surgery">
-        <a href="article/crown_lengthening.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/crown_lengthening.png" alt="牙冠增長術與外力萌出術示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">13</span>
-                <h2 class="card-title">牙冠增長術與外力萌出術</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">我的牙齒斷頭了，可不可以做假牙就好，不要拔掉植牙？可以。但如何做？</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
-            </div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Card 14 ── 歪掉的智齒 -->
-      <article class="case-card" data-category="surgery">
-        <a href="article/wisdom_tooth.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/wisdom_tooth.png" alt="歪掉的智齒解說示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">14</span>
-                <h2 class="card-title">歪掉的智齒</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">拔智齒的風險與難度因人而異，長怎樣的智齒要拔掉？膠原蛋白的功用？</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
-            </div>
-          </div>
-        </a>
-      </article>
-
-      <!-- Card 15 ── 牙齒敏感酸疼 -->
-      <article class="case-card" data-category="general">
-        <a href="article/sensitivity.html" class="card-link">
-          <div class="card-image-wrap">
-            <img src="images/sensitivity.png" alt="牙齒敏感酸疼解說示意圖" loading="lazy" />
-            <div class="card-watermark" aria-hidden="true"></div>
-            <div class="card-overlay">
-              <div class="card-footer-always">
-                <span class="card-index">15</span>
-                <h2 class="card-title">牙齒敏感酸疼</h2>
-              </div>
-              <div class="card-reveal">
-                <p class="card-excerpt">吃冷吃熱就酸軟，三種可能原因。</p>
-                <span class="card-cta">閱讀 &rarr;</span>
-              </div>
-            </div>
-          </div>
-        </a>
+        </div>
       </article>
 
     </div>

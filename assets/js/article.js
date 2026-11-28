@@ -39,16 +39,16 @@
     body.classList.add('menu-open');
     menuToggle.setAttribute('aria-expanded', 'true');
     siteMenu.setAttribute('aria-hidden', 'false');
-    setTimeout(function () {
-      if (menuClose) menuClose.focus();
-    }, 120);
+    siteMenu.inert = false;
+    if (menuClose) menuClose.focus();
   }
 
   function closeMenu() {
     body.classList.remove('menu-open');
     menuToggle.setAttribute('aria-expanded', 'false');
-    siteMenu.setAttribute('aria-hidden', 'true');
     menuToggle.focus();
+    siteMenu.inert = true;
+    siteMenu.setAttribute('aria-hidden', 'true');
   }
 
   if (menuToggle && siteMenu) {
@@ -98,6 +98,12 @@
         closeMenu();
       }
     });
+
+    siteMenu.inert = true;
+    siteMenu.setAttribute('role', 'dialog');
+    siteMenu.setAttribute('aria-modal', 'true');
+    siteMenu.setAttribute('aria-hidden', 'true');
+    body.classList.add('menu-ready');
   }
 
   /* ── 2. Header Scroll State ── */
@@ -128,31 +134,26 @@
   /* ── 3. Scroll-Reveal for Article Sections ── */
   var sections = document.querySelectorAll('.article-section');
 
-  if (sections.length > 0 && !prefersReducedMotion) {
-    if ('IntersectionObserver' in window) {
-      var sectionObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              sectionObserver.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.08,
-          rootMargin: '0px 0px -30px 0px'
-        }
-      );
+  if (sections.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    var sectionObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            sectionObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
+      }
+    );
 
-      sections.forEach(function (section, index) {
-        section.style.transitionDelay = (index * 60) + 'ms';
-        sectionObserver.observe(section);
-      });
-    }
-  } else {
-    sections.forEach(function (section) {
-      section.classList.add('is-visible');
+    sections.forEach(function (section, index) {
+      section.style.transitionDelay = (index * 60) + 'ms';
+      sectionObserver.observe(section);
+      section.classList.add('reveal-pending');
     });
   }
 

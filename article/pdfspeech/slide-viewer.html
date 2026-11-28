@@ -384,6 +384,8 @@
     frame.className = 'thumb-frame';
 
     const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
     img.src = previewSrcOf(n);
     img.alt = '第 ' + n + ' 頁縮圖';
 

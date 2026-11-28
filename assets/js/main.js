@@ -43,18 +43,16 @@
     body.classList.add('menu-open');
     menuToggle.setAttribute('aria-expanded', 'true');
     siteMenu.setAttribute('aria-hidden', 'false');
-
-    /* Delay focus so the slide-in transition can start */
-    setTimeout(function () {
-      if (menuClose) menuClose.focus();
-    }, 120);
+    siteMenu.inert = false;
+    if (menuClose) menuClose.focus();
   }
 
   function closeMenu() {
     body.classList.remove('menu-open');
     menuToggle.setAttribute('aria-expanded', 'false');
-    siteMenu.setAttribute('aria-hidden', 'true');
     menuToggle.focus();
+    siteMenu.inert = true;
+    siteMenu.setAttribute('aria-hidden', 'true');
   }
 
   if (menuToggle && siteMenu) {
@@ -111,6 +109,12 @@
         closeMenu();
       }
     });
+
+    siteMenu.inert = true;
+    siteMenu.setAttribute('role', 'dialog');
+    siteMenu.setAttribute('aria-modal', 'true');
+    siteMenu.setAttribute('aria-hidden', 'true');
+    body.classList.add('menu-ready');
   }
 
   /* ── 2. Header Scroll State ── */
@@ -142,71 +146,58 @@
   /* ── 3. Scroll-Reveal Cards ── */
   var cards = document.querySelectorAll('.case-card');
 
-  if (cards.length > 0 && !prefersReducedMotion) {
-    if ('IntersectionObserver' in window) {
-      /**
-       * Detect current number of grid columns from computed style
-       * so stagger delay aligns with visual row position.
-       */
-      function getColumnCount() {
-        var gridInner = document.querySelector('.grid-inner');
-        if (!gridInner) return 3;
-        var style = window.getComputedStyle(gridInner);
-        var columns = style.getPropertyValue('grid-template-columns');
-        if (columns) {
-          return columns.split(' ').length;
-        }
-        return 3;
+  if (cards.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    /**
+     * Detect current number of grid columns from computed style
+     * so stagger delay aligns with visual row position.
+     */
+    function getColumnCount() {
+      var gridInner = document.querySelector('.grid-inner');
+      if (!gridInner) return 3;
+      var style = window.getComputedStyle(gridInner);
+      var columns = style.getPropertyValue('grid-template-columns');
+      if (columns) {
+        return columns.split(' ').length;
       }
+      return 3;
+    }
 
-      function applyStaggerDelays() {
-        var cols = getColumnCount();
-        cards.forEach(function (card, index) {
-          var columnPosition = index % cols;
-          card.style.transitionDelay = (columnPosition * 80) + 'ms';
-        });
-      }
-
-      /* Set initial stagger and update on resize */
-      applyStaggerDelays();
-
-      var resizeTimer;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(applyStaggerDelays, 150);
-      });
-
-      /* Observe cards */
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.15,
-          rootMargin: '0px 0px -40px 0px'
-        }
-      );
-
-      cards.forEach(function (card) {
-        observer.observe(card);
-      });
-    } else {
-      /* Fallback for browsers without IntersectionObserver */
-      cards.forEach(function (card) {
-        card.classList.add('is-visible');
-        card.style.transitionDelay = '0ms';
+    function applyStaggerDelays() {
+      var cols = getColumnCount();
+      cards.forEach(function (card, index) {
+        var columnPosition = index % cols;
+        card.style.transitionDelay = (columnPosition * 80) + 'ms';
       });
     }
-  } else {
-    /* Reduced motion or no cards: show everything immediately */
+
+    /* Set initial stagger and update on resize */
+    applyStaggerDelays();
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(applyStaggerDelays, 150);
+    });
+
+    /* Observe cards */
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      }
+    );
+
     cards.forEach(function (card) {
-      card.classList.add('is-visible');
-      card.style.transitionDelay = '0ms';
+      observer.observe(card);
+      card.classList.add('reveal-pending');
     });
   }
 
