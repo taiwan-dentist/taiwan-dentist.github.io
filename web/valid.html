@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>完整資料測試｜DrugCopy 藥歷一鍵複製</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { color: #18302c; background: #f5f7f6; margin: 0; font: 16px/1.7 system-ui, "Microsoft JhengHei", sans-serif; }
+    main { max-width: 860px; margin: auto; padding: 36px 24px 56px; }
+    header { font-weight: 700; color: #146853; }
+    h1 { font-size: clamp(24px,4vw,32px); margin: 18px 0 6px; }
+    h2 { font-size: 20px; margin: 24px 0 2px; }
+    p { margin: 6px 0 12px; }
+    .dataTables_scrollBody { overflow: auto; }
+    table { width: 100%; background: white; text-align: left; border-collapse: collapse; white-space: nowrap; }
+    td, th { padding: 8px 15px; border-bottom: 1px solid #dbe4df; }
+    th { background: #e1ece7; font-weight: 600; }
+    .dataTables_info, .dataTables_paginate { display: inline-block; margin: 10px 18px 4px 0; color: #526761; font-size: 14px; }
+    output, code { display: block; background: white; border-left: 3px solid #08755d; padding: 10px 14px; overflow-wrap: anywhere; font: 15px/1.7 monospace; }
+    a { color: #065c4b; text-underline-offset: 3px; }
+    footer { border-top: 1px solid #c6d5d1; margin-top: 28px; padding: 16px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <header>DrugCopy　/　虛構資料測試　/　Synthetic data only</header>
+  <h1>完整資料 · Complete table</h1>
+  <p lang="en">After opting in, click the DrugCopy toolbar icon on this page. Wait for a green OK, then paste into a blank text editor.</p>
+  <header><div class="member-info">測試生日　<span class="birth">民 090/01/01</span></div></header>
+  <div id="TableDiv">
+    <div class="dataTables_wrapper">
+      <div class="dataTables_scrollBody">
+        <table>
+          <thead><tr><th>就醫日期</th><th>主診斷</th><th>ATC3名稱</th><th>成分名稱</th></tr></thead>
+          <tbody>
+          <tr><td>115/12/23</td><td>示例甲<br>Z00</td><td>分類甲（EXAMPLE GROUP A）</td><td>Alpha</td></tr>
+          <tr><td>115/12/23</td><td>示例甲<br>Z00</td><td>分類乙 (EXAMPLE GROUP B)</td><td>Beta；Gamma</td></tr>
+          <tr><td>115/11/25</td><td>示例甲<br>Z00</td><td>分類甲（EXAMPLE GROUP A）</td><td>Alpha (=Example)</td></tr>
+          <tr><td>115/11/25</td><td>示例甲<br>Z00</td><td>分類甲（EXAMPLE GROUP A）</td><td>Alpha</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dataTables_info">Showing 1 to 4 of 4 entries</div>
+      <div class="dataTables_paginate"><span class="previous disabled">Previous</span> <span class="current">1</span> <span class="next disabled">Next</span></div>
+    </div>
+  </div>
+  <h2>預期結果 · Automatic</h2>
+  <p>共四列，其中兩列在整理別名後相同。兩日都有 Alpha，12 月 23 日另列一格複方。</p>
+  <code>115/1223,1125示例甲:分類甲[Alpha]|1223+分類乙[Beta+Gamma]</code>
+  <h2>固定按藥排 · Medication first</h2>
+  <output>Alpha:示例甲,分類甲(115/12/23,11/25)|Beta+Gamma:示例甲,分類乙(115/12/23)</output>
+  <footer><a href="incomplete.html">測試資料不全 · Incomplete table</a>　·　<a href="privacy.html">隱私權政策 · Privacy</a></footer>
+</main>
+</body>
+</html>
